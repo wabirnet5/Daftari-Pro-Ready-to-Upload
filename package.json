@@ -1,0 +1,53 @@
+{
+  "name": "daftari-pro-desktop",
+  "version": "2.4.0",
+  "description": "Daftari Pro - Arabic debt ledger with multi-currency support and configurable automatic backups",
+  "main": "main.js",
+  "author": "Daftari Pro",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never",
+    "dist:dir": "electron-builder --dir"
+  },
+  "devDependencies": {
+    "electron": "^38.2.0",
+    "electron-builder": "^26.0.12"
+  },
+  "build": {
+    "appId": "com.daftari.pro",
+    "productName": "Daftari Pro",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "index.html",
+      "package.json"
+    ],
+    "asar": true,
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Daftari-Pro-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "دفتري برو",
+      "installerLanguages": [
+        "ar"
+      ],
+      "language": "1025"
+    }
+  }
+}
